@@ -10,7 +10,7 @@ Replace `<slug>`, `<Name>`, `<user>` and every `<...>`. Delete sections that do 
   "version": "0.1.0",
   "description": "<one sentence: what work, for whom, run by /<slug>-mode.>",
   "author": { "name": "Enrico D. Marlon" },
-  "license": "MIT",
+  "license": "Proprietary",
   "keywords": ["<k1>", "<k2>"]
 }
 ```

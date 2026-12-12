@@ -102,7 +102,7 @@ Rollout: RS-WASM.1 flag default off (`?engine=wasm` on) -> .2 worker / stepper -
 - Windows needs the MSVC toolchain (`rustup override set stable-x86_64-pc-windows-msvc` in the checkout), VS 2022 Build
   Tools C++ workload, WebView2; `cargo install tauri-cli --version "^2" --locked`. Build: web build, then
   `cargo tauri build` -> NSIS / MSI; macOS dmg from the same config on a Mac / CI runner.
-- App with a Node API (Express, Next.js server): ship it as a sidecar (Node SEA binary), bound to localhost on a
+- App with a Node API (Express, Next.js server): ship it as a sidecar (Node SEA binary), bound to `127.0.0.1` on a
   stored free port, data / keys in the app data dir, a start page until the server answers. Static app: no sidecar.
 - Native engine in desktop: call the Rust crate through a Tauri `invoke` command only if the wasm path is measured too
   slow; otherwise the same wasm runs in the WebView.

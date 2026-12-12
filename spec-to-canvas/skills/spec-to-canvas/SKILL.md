@@ -137,11 +137,11 @@ Read from a finished 64-board canvas (yraverageMilestone feature windows). Copy 
 
 ### Design pass (rule 14, tastestack)
 
-Find the plugin root once: newest `~/.claude/plugins/cache/yra-skills-public/tastestack/*/`, else the tastestack plugin directory (call it `<ts>`). Never use `<ts>/vendor/`, never run the impeccable CLI.
+Find the plugin root once: newest `~/.claude/plugins/cache/*/tastestack/*/`, else `tastestack/` in the yra-skills clone (call it `<ts>`). Never use `<ts>/vendor/`, never run the impeccable CLI.
 
 1. **Direction before drawing** (`tastestack:tastemaker-direction`): one line per decision (density, hierarchy, type scale, colour roles, motion) with its reason, from the app's archetype. The app's own tokens still win (rule 3); direction picks how to use them.
 2. **Theme:** ask which theme the boards use when the app has more than one; default light first, and draw the other theme only when asked (owner, 2026-11-08).
-3. **Reuse real pieces** (rule 4): when the owner has a component catalogue (B1 Clean pieces, live at uiux.yraveragehub.io), port its markup and CSS onto the app's tokens instead of drawing look-alikes. Name the catalogue piece in the board's "Where it lives" card.
+3. **Reuse real pieces** (rule 4): when the owner has a component catalogue (yravg: `yravgUIUX/src/own/<section>/<name>.t1.tsx` in the owner's UI catalogue repo, B1 Clean, live at uiux.yraveragehub.io), port its markup and CSS onto the app's tokens instead of drawing look-alikes. Name the catalogue piece in the board's "Where it lives" card.
 4. **Critique each board** (`tastestack:impeccable`, `<ts>/skills/impeccable/reference/critique.md` + `audit.md`): score it, fix P0 to P2 before showing it. Keep the score per board for the status board.
 5. **Who draws:** boards go to a strong worker (Sonnet or better); cheap workers draw placeholder boxes (see lessons). The lead judges the first board's render before the rest are drawn.
 
@@ -175,7 +175,7 @@ Do this at the end of every run, also a short one. It takes two minutes.
 4. Write the app's own facts to its project file: `node scripts/memory.mjs note --project <slug> --text "..."`. Owner rules, claimed files, failing gates, open owner decisions, URLs.
 5. If a lesson already in memory was wrong or did not help, say so in the reply and edit `lessons.md` directly. Memory that cannot be corrected goes stale.
 6. If the Inbox has more than 10 lines, fold them into the themed sections and drop duplicates.
-7. If this run exposed a gap in a script or in this file, fix it in the spec-to-canvas plugin source and bump the version in `.claude-plugin/plugin.json`.
+7. If this run exposed a gap in a script or in this file, fix it in the plugin source (`spec-to-canvas/` in the yra-skills clone) and bump the version in `.claude-plugin/plugin.json`.
 
 ## Sibling skills
 

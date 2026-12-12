@@ -1,6 +1,6 @@
 /* Second Brain — themed network graph view (full-workspace map).
  *
- * Zero dependencies. Extracted from a notes app (frontend/second-brain.js)
+ * Zero dependencies. Extracted from Letter & COP Agents (frontend/second-brain.js)
  * and made project-agnostic: kinds, layers, brand text, storage keys and the
  * "semantic colour" themes are all options.
  *

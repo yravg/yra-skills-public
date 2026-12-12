@@ -5,7 +5,7 @@ A Claude Code plugin: from a PRD or spec to a buildable design canvas drawn on t
 ## Install
 
 ```
-claude plugin marketplace add yravg/yra-skills-public
+claude plugin marketplace add yravg/yra-skills-public   # or a local clone path
 claude plugin install spec-to-canvas@yra-skills-public
 ```
 

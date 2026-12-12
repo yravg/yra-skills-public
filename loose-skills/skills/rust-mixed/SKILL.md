@@ -9,7 +9,7 @@ The app stays JS / TS. Only the pure, heavy, deterministic core moves to Rust, s
 the **oracle** (golden files are generated from it) and the **fallback** (it answers whenever Rust refuses or is not
 loaded). The UI is never rewritten in Rust (no egui / Dioxus / Leptos). Desktop = Tauri 2 around the same web build.
 
-Reference implementation: the Solvarium repo (`engine-rs/README.md`, `engine-rs/CHANGELOG.md`,
+Reference implementation: the Solvarium project (`engine-rs/README.md`, `engine-rs/CHANGELOG.md`,
 `app/src/engine/engineApi.js`, `app/scripts/{gen-engine-golden,test-engine-rs,build-engine-wasm,test-engine-wasm}.mjs`).
 Read those files when a template here is not enough. Never copy Solvarium client data or golden files into another repo.
 

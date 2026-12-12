@@ -23,6 +23,7 @@ The mode picks a playbook, copies its steps into the task list, and calls the ot
 | yravgbuilder-rust | What moves to Rust, port-ready JS, card scheme, workspace template (was `rust-mixed`). |
 | yravgbuilder-rust-port | Golden-first port and the Rust gate (was `rust-mixed-port`). |
 | yravgbuilder-rust-ship | WASM door with JS fallback, CI/Docker, Tauri desktop, updater (was `rust-mixed-ship`). |
+| yravgbuilder-rust-ui | Port a JS/TS UI catalog or screens to Leptos, Dioxus or Maud when a product needs it; parity gate, STATUS, fan-out. |
 | yravgbuilder-help | How to use the toolkit. |
 
 Agent: `yravgbuilder-agent`, the delegate for bounded work (one screen, one module, one Rust area, independent checks).
@@ -42,11 +43,11 @@ Playbooks: new app, build screen, feature delivery, canvas first, design review,
 /plugin install yravgbuilder@yra-skills-public
 ```
 
-Local test: `claude --plugin-dir ./yravgbuilder` from a checkout of this repo.
+Local test: `claude --plugin-dir "<yra-skills clone>/yravgbuilder"`.
 
 After install, remove the standalone `rust-mixed`, `rust-mixed-port` and `rust-mixed-ship` from `~/.claude/skills` so one copy answers.
 
 ## Notes
 
 - A repo's own CLAUDE.md, AGENTS.md and owner decisions outrank this plugin.
-- MIT, Copyright (c) 2026 yravg.
+- Proprietary, Enrico D. Marlon. Do not push to a public repo: it names private paths.

@@ -1,6 +1,6 @@
 ---
 name: yravgbuilder-mode
-description: Manager mode for building enterprise and business apps the yravg way. Routes every build task (new app, build a screen, deliver a feature, canvas-first parity work, design review, Rust decision, Rust port, desktop ship) to a playbook and the right skills, with yravgbuilder rules, tastestack checks and the QA gate. Use for /yravgbuilder-mode or "build this in yravgbuilder mode".
+description: Manager mode for building enterprise and business apps the yravg way. Routes every build task (new app, build a screen, deliver a feature, canvas-first parity work, design review, Rust decision, Rust port, Rust UI port, desktop ship) to a playbook and the right skills, with yravgbuilder rules, tastestack checks and the QA gate. Use for /yravgbuilder-mode or "build this in yravgbuilder mode".
 disable-model-invocation: true
 ---
 
@@ -17,6 +17,7 @@ Read the `yravgbuilder` skill (`../yravgbuilder/SKILL.md`) at the start of every
 - Any screen, table, form, panel or toolbar → `../yravgbuilder-ui/SKILL.md` and its `references/`.
 - Any rule, calculation or feature → `../yravgbuilder-feature/SKILL.md`: contract header, failing test first.
 - "Rust", "WASM", "faster", "desktop" → `../yravgbuilder-rust/SKILL.md` decision first; port with `-rust-port`, ship with `-rust-ship`.
+- "Leptos", "Dioxus", "Maud", "Rust UI", "port the catalog to Rust" → `../yravgbuilder-rust-ui/SKILL.md`. The JS/TS UI stays the source of truth; ports pass the parity gate.
 - A screen or feature you will call good → slop scan, contrast, render and view (tastestack bridge, gate).
 - A critique or polish judgement → impeccable references through tastestack. Never run the impeccable CLI.
 - Big feature, redesign or parity port → canvas first (`playbooks/canvas-first.md`), roadmap and handoff before code.
@@ -36,7 +37,7 @@ Read the leaf file in `principles/` before applying a principle, and name in the
 - **No dead controls, none removed.** Every control works; none disappears for looks. File: `no-dead-controls.md`.
 - **Measure, don't eyeball.** Scan, contrast, tests, golden counts, a viewed render. File: `measure-dont-eyeball.md`.
 - **Pure core, thin view.** Contract header, typed results, failing test, wired to CI. File: `pure-core-thin-view.md`.
-- **JS is the oracle.** Rust only for pure heavy cores; JS stays as oracle and fallback; UI never moves. File: `js-is-the-oracle.md`.
+- **JS is the oracle.** Rust cores only when pure and heavy; JS stays as oracle and fallback. Rust UI only when a product needs it; the JS/TS UI stays the source and every port passes the parity gate. File: `js-is-the-oracle.md`.
 - **Canvas before code.** Coverage matrix and canvas in real chrome for big work. File: `canvas-before-code.md`.
 - **Report what was not checked.** Close with the gaps and the risk. File: `report-what-was-not-checked.md`.
 
@@ -49,10 +50,11 @@ Read the leaf file in `principles/` before applying a principle, and name in the
 - removing a control, a state or a story, or going against a logged decision;
 - adding a dependency the repo does not have, or changing the Rust toolchain pin;
 - making Rust the default engine, or deleting a JS oracle;
+- starting a Rust UI port (Leptos, Dioxus, Maud) for a product with no owner-stated need for it;
 - publishing, pushing, deploying, releasing, signing or deleting (unless the repo's own rules already allow it);
 - using a mark, font or asset with no known source or licence.
 
-**No is an acceptable answer.** If a requested look or shortcut breaks a rule (invented data, unreadable contrast, dead control, UI in Rust), say so plainly and give the reason.
+**No is an acceptable answer.** If a requested look or shortcut breaks a rule (invented data, unreadable contrast, dead control, a Rust UI with no product need or no parity gate), say so plainly and give the reason.
 
 ## Subagents
 
@@ -80,9 +82,15 @@ Match the task to one playbook, open its file, and copy its steps verbatim as th
 - **Canvas first.** Big feature, redesign or parity port. File: `playbooks/canvas-first.md`.
 - **Design review.** Audit an existing screen and fix P0-P2. File: `playbooks/design-review.md`.
 - **Rust decision.** Measured verdict on what moves to Rust. File: `playbooks/rust-decision.md`.
-- **Rust port.** One area golden-equal behind the door. File: `playbooks/rust-port.md`.
+- **Rust port.** One area golden-equal behind the door. File: `playbooks/rust-port.md`. A Rust UI port (Leptos, Dioxus, Maud) runs the steps in `../yravgbuilder-rust-ui/SKILL.md` instead.
 - **Ship desktop.** Same web build as Windows and macOS apps. File: `playbooks/ship-desktop.md`.
 - **Investigation.** A read-only question. File: `playbooks/investigation.md`.
 - **Session pickup.** Resume earlier work. File: `playbooks/session-pickup.md`.
 
 Every playbook ends with the `yravgbuilder` QA gate and a reply written as above.
+
+## Carried over from previous version
+
+- **JS is the oracle.** Rust only for pure heavy cores; JS stays as oracle and fallback; UI never moves. File: `js-is-the-oracle.md`.
+**No is an acceptable answer.** If a requested look or shortcut breaks a rule (invented data, unreadable contrast, dead control, UI in Rust), say so plainly and give the reason.
+- **Rust port.** One area golden-equal behind the door. File: `playbooks/rust-port.md`.
