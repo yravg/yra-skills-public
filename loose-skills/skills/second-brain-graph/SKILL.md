@@ -5,7 +5,7 @@ description: Drop-in "Second Brain" knowledge graph for any web app — a themed
 
 # Second Brain graph
 
-Two coordinated views, extracted from the a notes app project and made generic:
+Two coordinated views, extracted from the Letter & COP Agents project and made generic:
 
 | View | File | What it is |
 |---|---|---|

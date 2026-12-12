@@ -1,6 +1,6 @@
 ---
 name: captureall-pack
-description: Package a capture - inventory workbook (Pages, Sections, Captures, Code, CSS Animations, Keyframes, Transitions, Tokens, Fonts, A11y, IA, States, Console Errors, Errors), zip packs per section with frames and GIFs, raw JSON zips - and, when the user asks, publish to a Google Drive folder they name, with session subfolders, revision numbers and a revision register. Use when a crawl or capture needs its deliverables built, uploaded or revised.
+description: Package a capture - inventory workbook (Pages, Sections, Captures, Code, CSS Animations, Keyframes, Transitions, Tokens, Fonts, A11y, IA, States, Console Errors, Errors), zip packs per section with frames and GIFs, raw JSON zips - and publish to Enrico's ClaudeChrome Google Drive folder with session subfolders, revision numbers and the revision register. Use when a crawl or capture needs its deliverables built, uploaded or revised.
 ---
 
 # Captureall pack
@@ -16,18 +16,20 @@ Scripts in `scripts/`: `build_outputs.py` (workbook + packs, needs `pip install 
 
 The Tokens, Fonts, A11y, IA, States and Console Errors sheets fill only when crawl.js ran with `pageData` (default on) and `states`.
 
-## Publish only to a folder the user names
+## Standard for all Claude-in-Chrome work (account-wide, from robo-capture)
 
-Ask before the first upload of a session. Do not assume a default Drive folder.
+Every deliverable produced from Claude in Chrome work (captures or anything else) is saved to Google Drive. Ask Enrico before the first upload of a session.
 
 | Item | Value |
 |---|---|
-| Root folder | The folder the user names for this session. |
-| Session subfolder | `YYYY-MM-DD_HHMM_<Session-Name>` (local time of session start; Session-Name = short Title-Case-With-Hyphens of the task). Create it under that root, and create `_superseded` inside it. |
+| Root folder | **ClaudeChrome** — id `1h4bB2brpAj1YKN01JCncWHl4RpMEPOXo` |
+| Session subfolder | `YYYY-MM-DD_HHMM_<Session-Name>` (WIB / Asia/Jakarta time of session start; Session-Name = short Title-Case-With-Hyphens of the task) — create with Drive `create_file` mimeType `application/vnd.google-apps.folder`, parent = root. Inside it, also create `_superseded`. |
 | File names | `<Doc-Base>_R00.ext` for first issue; each revision increments `R01, R02 …` (two digits). Multi-part: `<Doc-Base>_R00_<part>.ext`. Never overwrite a rev. |
-| Revision rule | Upload new `_R(n+1)` to the session folder, move the older rev into `_superseded`, mark the old register row `SUPERSEDED`, and append a `LATEST` row. The session folder top level then holds only the latest files. |
-| Register | A sheet the user points at, if they want one. Suggested tabs: `LATEST` (a view, not edited by hand), `Register` (Logged, Session, Session Folder URL, Document, Rev, File Name, File URL, Status, Supersedes, Change / Note, Size (MB), Tool / Source), `Sessions` (Started, Session, Folder URL, Scope, Status, Last Rev). |
-| Revisiting a session | If the user continues earlier work, reuse that session folder instead of creating a new one. |
+| Revision rule | Upload new `_R(n+1)` to the session folder → move older rev into `_superseded` (Drive `update_file` parentId) → in the register set old row Status `SUPERSEDED`, append new row `LATEST`. The session folder top level therefore always holds only the latest files. |
+| Register | Google Sheet **_REVISION_REGISTER** in root — id `10LvJPdBikBFjVD4HzAgA6-iO5ldkpPPvcQTlQqJQFt4`. Tabs: `LATEST` (QUERY view, don't edit), `Register` (A–L: Logged (WIB), Session, Session Folder URL, Document, Rev, File Name, File URL, Status, Supersedes, Change / Note, Size (MB), Tool / Source), `Sessions` (Started, Session, Folder URL, Scope, Status, Last Rev). Append with `Google_Sheets__append_values`; find rows with `get_values` before marking SUPERSEDED. |
+| Revisiting a session | If the user continues/revises earlier work, reuse that session folder (look it up in `Sessions`) instead of creating a new one. |
+| Tools copy | `_TOOLS/robo-capture/` in root (id `1sKGqxrtjGYIEylI9d5EFkdc2Zfqcopj2`) holds the scripts. |
+| Boss copies | Boss in China can't open Claude artifacts → deliver Excel/PDF files, never artifact links. |
 
 **Uploading binaries to Drive** (tested 2026-10-27, 23 files / 130 MB OK; Drive MCP `create_file` is only practical for small text): use Claude in Chrome on a tab at `https://drive.google.com/drive/folders/<sessionFolderId>` and `scripts/drive_drop.js`. Rules: ≤10 MB per `file_upload` call (split zips to ≤9 MB), source paths must be inside the working directory. After upload, `search_files` with `parentId = '<folder>'` to get file ids/URLs for the register. Also deliver key files in chat (SendUserFile).
 

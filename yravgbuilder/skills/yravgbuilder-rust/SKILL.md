@@ -1,15 +1,18 @@
 ---
 name: yravgbuilder-rust
-description: Use when bringing Rust into an existing JavaScript / TypeScript app (Vite, React, Next.js, Express, vanilla JS, browser extension) - deciding what moves to Rust, starting an engine-rs workspace, planning RS-<AREA>.<n> cards, or shipping one product as web SaaS plus Windows / macOS desktop. Also when the user says "do the Solvarium Rust thing", "mixed Rust", "port to Rust", "WASM engine", "Tauri desktop" for another app.
+description: Use when bringing Rust into an existing JavaScript / TypeScript app (Vite, React, Next.js, Express, vanilla JS, browser extension) - deciding what moves to Rust, starting an engine-rs workspace, planning RS-<AREA>.<n> cards, or shipping one product as web SaaS plus Windows / macOS desktop. Also when the user says "do the Solvarium Rust thing", "mixed Rust", "port to Rust", "WASM engine", "Tauri desktop" for another app. For a Rust UI port (Leptos, Dioxus, Maud) load yravgbuilder-rust-ui.
 ---
 
 # Mixed Rust development (the Solvarium method)
 
 The app stays JS / TS. Only the pure, heavy, deterministic core moves to Rust, slice by slice. The JS function stays as
 the **oracle** (golden files are generated from it) and the **fallback** (it answers whenever Rust refuses or is not
-loaded). The UI is never rewritten in Rust (no egui / Dioxus / Leptos). Desktop = Tauri 2 around the same web build.
+loaded). The UI stays JS / TS by default. A Rust UI (Leptos 0.8, Dioxus 0.7, Maud server templates) is allowed only
+when a product needs it, e.g. a component catalog sold to Rust developers or a Rust-first buyer; the JS / TS UI stays the
+source of truth and every port passes the markup parity gate (`yravgbuilder-rust-ui`). Desktop = Tauri 2 around the
+same web build.
 
-Reference implementation: the Solvarium repo (`engine-rs/README.md`, `engine-rs/CHANGELOG.md`,
+Reference implementation: the Solvarium project (`engine-rs/README.md`, `engine-rs/CHANGELOG.md`,
 `app/src/engine/engineApi.js`, `app/scripts/{gen-engine-golden,test-engine-rs,build-engine-wasm,test-engine-wasm}.mjs`).
 Read those files when a template here is not enough. Never copy Solvarium client data or golden files into another repo.
 
@@ -19,6 +22,7 @@ Read those files when a template here is not enough. Never copy Solvarium client
 |---|---|
 | Port one JS function / area to a crate with golden files and the gate | `yravgbuilder-rust-port` |
 | WASM door with JS fallback, Docker / CI build, Tauri desktop, updater | `yravgbuilder-rust-ship` |
+| Port a JS / TS UI catalog or screens to Leptos / Dioxus / Maud with the parity gate | `yravgbuilder-rust-ui` |
 | Which app has which candidate (from the SaaS Readiness Atlas) | `apps.md` in this folder |
 
 ## 1. Decide what moves (most apps: nothing)
@@ -32,7 +36,7 @@ Measure before you decide: time the core on the largest real input (web and Node
 "same numbers on desktop", the JS core already gives that inside a Tauri WebView: ship RS-DESK without a Rust core and
 tell the owner.
 
-Stays JS / TS: UI, routing, auth, billing, DB queries, CRUD, email, i18n, glue. A CRUD SaaS (booking, POS, Kanban) gets
+Stays JS / TS: UI (a Rust UI port is a product decision, `yravgbuilder-rust-ui`), routing, auth, billing, DB queries, CRUD, email, i18n, glue. A CRUD SaaS (booking, POS, Kanban) gets
 no Rust core; it may still get a Tauri shell (RS-DESK) if a desktop sale needs it. Say so plainly; do not invent a port.
 
 ## 2. Make the JS core port-ready (before any Rust)
@@ -78,7 +82,7 @@ exclude = ["crates/<app>-desktop"]   # Tauri needs WebView2 / MSVC; keeps the ga
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"   # pin; same version in CI, Dockerfile, rust-toolchain
-license = "MIT"
+license = "UNLICENSED"
 publish = false
 
 [workspace.lints.rust]
@@ -101,7 +105,8 @@ and the card scheme.
 
 | Mistake | Fix |
 |---|---|
-| Porting CRUD / UI to "use Rust" | Only pure heavy cores move; say "no Rust candidate" |
+| Porting CRUD / UI to "use Rust" with no product need | Only pure heavy cores move; a Rust UI needs a buyer who needs it (`yravgbuilder-rust-ui`); else say "no Rust candidate" |
+| Rust UI port that leads the JS / TS (new markup, new content) | Change the JS / TS first; the port follows and passes the parity gate |
 | Rust written first, JS reference later | Golden from JS first, Rust test fails, then port |
 | JS function deleted after the port | It stays: oracle for golden files and runtime fallback |
 | New card per fix | Next number in the same area |
@@ -110,3 +115,9 @@ and the card scheme.
 
 Delegating: the brief names this skill and the sub-skill, keeps a checkpoint (global CLAUDE.md format), and says
 "review your own diff for bloat".
+
+## Carried over from previous version
+
+loaded). The UI is never rewritten in Rust (no egui / Dioxus / Leptos). Desktop = Tauri 2 around the same web build.
+Stays JS / TS: UI, routing, auth, billing, DB queries, CRUD, email, i18n, glue. A CRUD SaaS (booking, POS, Kanban) gets
+| Porting CRUD / UI to "use Rust" | Only pure heavy cores move; say "no Rust candidate" |

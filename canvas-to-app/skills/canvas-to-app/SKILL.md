@@ -28,7 +28,7 @@ A canvas is the spec. The codebase is the law. This skill turns the first into t
 ## Find the helpers
 
 - This plugin's scripts: `scripts/gate.mjs` beside this file.
-- spec-to-canvas scripts (board lint, render, capture, memory): newest `<config>/plugins/cache/yra-skills-public/spec-to-canvas/*/skills/spec-to-canvas/scripts/` (`<config>` = `$CLAUDE_CONFIG_DIR`, default `~/.claude`), else the spec-to-canvas plugin's `skills/spec-to-canvas/scripts/` in a yra-skills-public checkout. Call it `<stc>`. If spec-to-canvas is not installed, say so; read and write the memory files directly and write the manifest by hand.
+- spec-to-canvas scripts (board lint, render, capture, memory): newest `<config>/plugins/cache/yra-skills-public/spec-to-canvas/*/skills/spec-to-canvas/scripts/` (`<config>` = `$CLAUDE_CONFIG_DIR`, default `~/.claude`), else `spec-to-canvas/skills/spec-to-canvas/scripts/` in the yra-skills clone. Call it `<stc>`. If spec-to-canvas is not installed, say so; read and write the memory files directly and write the manifest by hand.
 - Memory: `$CANVAS_TO_APP_MEMORY`, default `~/.claude/canvas-to-app-memory/` (`lessons.md`, `projects/<slug>.md`), shared with spec-to-canvas.
 
 ## Phase 0: Recall
@@ -139,7 +139,7 @@ The sample project the boards use stays in the app's project list, so the owner 
 2. Skip what `lessons.md` already holds. Add the rest, one line each, with evidence: `node <stc>/memory.mjs add --lesson "..." --evidence "<commit or file>" --project <slug>`.
 3. App facts to the project file: `node <stc>/memory.mjs note --project <slug> --text "..."` (gate commands, harness path, closest screens, claimed files, open owner decisions).
 4. A lesson that was wrong: say so and fix `lessons.md`.
-5. A gap in this skill or `gate.mjs`: fix it in the canvas-to-app plugin source, bump `.claude-plugin/plugin.json`, add a CHANGELOG line.
+5. A gap in this skill or `gate.mjs`: fix it in `canvas-to-app/` in the yra-skills clone, bump `.claude-plugin/plugin.json`, add a CHANGELOG line.
 
 ## Done
 
@@ -148,3 +148,5 @@ Every screen in scope is `done` or has a stated status and reason; every manifes
 ## Output
 
 One link per change: the running app at the exact route (dev server left running only when the owner wants it), the PR, or the deployed URL; plus the canvas url beside it. Then the gate line, the harness counts, the screens by status, what went into memory, and one or two lines on what was skipped or unchecked and any risk.
+
+Previous version (has extra detail not yet folded in): `references/previous-version.md`.

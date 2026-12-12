@@ -53,3 +53,7 @@ A feature without demo data reads as missing.
 - Status words: `done`, `done, part open`, `open`, `blocked`. Never round partly up. Every claim says how it was checked.
 - Update the handoff after each finished step.
 - No client codes, names or files in tracked files or commit messages.
+
+## Carried over from previous version
+
+- Canvas: use the `canvas-to-app` plugin skills (`canvas-to-app:canvas-to-app` or `-html`). Every rebuilt board has working Before / After toggles (Before = real screenshot). One synthetic sample project across all boards.
